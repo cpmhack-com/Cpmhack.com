@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en" style="--neon-pink: #ff2e93; --neon-cyan: #00e5ff;"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CAR PARKING MULTIPLAYER — Storefront &amp; Request Portal</title>
@@ -754,17 +753,17 @@
             </div>
 
             <div class="admin-tabs">
-                <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('tabTexts', this)">1. Edit Every Text</button>
+                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabTexts', this)">1. Edit Every Text</button>
                 <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabPackages', this)">2. Packages (Add / Edit / Delete)</button>
                 <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabUnlocks', this)">3. Unlocks &amp; Clan Options</button>
                 <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabSettings', this)">4. Logo, Colors &amp; Bot Settings</button>
-                <button type="button" class="admin-tab-btn" onclick="switchAdminTab('tabExport', this)">5. Copy Updated Source Code</button>
+                <button type="button" class="admin-tab-btn active" onclick="switchAdminTab('tabExport', this)">5. Copy Updated Source Code</button>
             </div>
 
             <!-- TAB 1: EDIT EVERY SINGLE TEXT -->
-            <div id="tabTexts" class="admin-tab-pane">
+            <div id="tabTexts" class="admin-tab-pane hidden">
                 <p style="font-size:12px; color:var(--text-muted); margin-top:0;">Edit any text below. Changes apply immediately to the live preview and are included when you export the updated source code.</p>
-                <div id="adminAllTextsContainer"></div>
+                <div id="adminAllTextsContainer"><div class="admin-row-card"><label class="field-label">Top Announcement Banner <span style="color:var(--text-muted); font-weight:400;">(announcement)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Site Name (Header &amp; Title) <span style="color:var(--text-muted); font-weight:400;">(siteName)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Header Subtitle / Tagline <span style="color:var(--text-muted); font-weight:400;">(siteTagline)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Header Storefront Pill Text <span style="color:var(--text-muted); font-weight:400;">(navStore)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Logout Warning Title <span style="color:var(--text-muted); font-weight:400;">(logoutTitle)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Logout Warning Description <span style="color:var(--text-muted); font-weight:400;">(logoutDesc)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Hero Top Badge <span style="color:var(--text-muted); font-weight:400;">(heroBadge)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Hero Main Heading <span style="color:var(--text-muted); font-weight:400;">(heroTitle)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Hero Description <span style="color:var(--text-muted); font-weight:400;">(heroDesc)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Step 1 Heading <span style="color:var(--text-muted); font-weight:400;">(step1Label)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Custom Money Input Label <span style="color:var(--text-muted); font-weight:400;">(customMoneyLabel)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Custom Money Placeholder <span style="color:var(--text-muted); font-weight:400;">(customMoneyPlaceholder)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Custom Coins Input Label <span style="color:var(--text-muted); font-weight:400;">(customCoinsLabel)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Custom Coins Placeholder <span style="color:var(--text-muted); font-weight:400;">(customCoinsPlaceholder)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Custom Amount Input Label <span style="color:var(--text-muted); font-weight:400;">(customAmountLabel)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Custom Amount Placeholder <span style="color:var(--text-muted); font-weight:400;">(customAmountPlaceholder)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Extra Unlocks Heading <span style="color:var(--text-muted); font-weight:400;">(unlockHeading)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Select All Button Text <span style="color:var(--text-muted); font-weight:400;">(selectAllBtn)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Clear Button Text <span style="color:var(--text-muted); font-weight:400;">(clearBtn)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Clan Coins Heading <span style="color:var(--text-muted); font-weight:400;">(clanCoinsHeading)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Clan Areas Heading <span style="color:var(--text-muted); font-weight:400;">(clanAreasHeading)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Clan Owner Notice Text <span style="color:var(--text-muted); font-weight:400;">(clanOwnerOnlyRule)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Step 2 Heading <span style="color:var(--text-muted); font-weight:400;">(step2Label)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Safety Verification Banner Text <span style="color:var(--text-muted); font-weight:400;">(safetyNotice)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Username &amp; ID Prompt Box Text <span style="color:var(--text-muted); font-weight:400;">(dropUsernameIdInstruction)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Username Field Label <span style="color:var(--text-muted); font-weight:400;">(usernameLabel)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Username Field Placeholder <span style="color:var(--text-muted); font-weight:400;">(usernamePlaceholder)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Player ID Field Label <span style="color:var(--text-muted); font-weight:400;">(idLabel)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Player ID Field Placeholder <span style="color:var(--text-muted); font-weight:400;">(idPlaceholder)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Submit Button Text <span style="color:var(--text-muted); font-weight:400;">(submitBtn)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Sending State Button Text <span style="color:var(--text-muted); font-weight:400;">(sendingBtnText)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Success Alert Message <span style="color:var(--text-muted); font-weight:400;">(statusSuccess)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Error Alert Message <span style="color:var(--text-muted); font-weight:400;">(statusError)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Network Error Message <span style="color:var(--text-muted); font-weight:400;">(statusNetworkError)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Required Group Shares (Default 5) <span style="color:var(--text-muted); font-weight:400;">(shareRequiredCount)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Share Gate Heading <span style="color:var(--text-muted); font-weight:400;">(shareGateTitle)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Share Gate Instructions <span style="color:var(--text-muted); font-weight:400;">(shareGateDesc)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Share Progress Label <span style="color:var(--text-muted); font-weight:400;">(shareProgressLabel)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">WhatsApp Share Button Text <span style="color:var(--text-muted); font-weight:400;">(shareWaBtn)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Telegram Share Button Text <span style="color:var(--text-muted); font-weight:400;">(shareTgBtn)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Shared Invite Message Text <span style="color:var(--text-muted); font-weight:400;">(shareMessageText)</span></label><textarea class="input-control" rows="5"></textarea></div><div class="admin-row-card"><label class="field-label">Progress Step Notice <span style="color:var(--text-muted); font-weight:400;">(shareStepToast)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Return Before Finishing Notice <span style="color:var(--text-muted); font-weight:400;">(shareWaitToast)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">How to Use Section Title <span style="color:var(--text-muted); font-weight:400;">(howToTitle)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">How to Use Step 1 <span style="color:var(--text-muted); font-weight:400;">(howTo1)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">How to Use Step 2 <span style="color:var(--text-muted); font-weight:400;">(howTo2)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">How to Use Step 3 <span style="color:var(--text-muted); font-weight:400;">(howTo3)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">How to Use Step 4 <span style="color:var(--text-muted); font-weight:400;">(howTo4)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Footer Line 1 <span style="color:var(--text-muted); font-weight:400;">(footerLine1)</span></label><input type="text" class="input-control"></div><div class="admin-row-card"><label class="field-label">Footer Line 2 <span style="color:var(--text-muted); font-weight:400;">(footerLine2)</span></label><input type="text" class="input-control"></div></div>
             </div>
 
             <!-- TAB 2: MANAGE PACKAGES -->
@@ -775,7 +774,7 @@
                         <i class="fa-solid fa-plus"></i> Add New Package
                     </button>
                 </div>
-                <div id="adminPackagesContainer"></div>
+                <div id="adminPackagesContainer"><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #1</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(0)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="💵 50M" oninput="updatePackageField(0, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-money-bill-wave" oninput="updatePackageField(0, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="50M in-game money package" oninput="updatePackageField(0, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(0, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #2</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(1)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="💎 500K" oninput="updatePackageField(1, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-gem" oninput="updatePackageField(1, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="500K coins package" oninput="updatePackageField(1, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(1, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #3</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(2)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="💵 Custom money" oninput="updatePackageField(2, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-sack-dollar" oninput="updatePackageField(2, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="Enter your custom money amount" oninput="updatePackageField(2, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(2, 'customType', this.value)"><option value="none">None (Standard Package)</option><option value="money" selected="">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #4</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(3)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="💎 Custom coins" oninput="updatePackageField(3, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-coins" oninput="updatePackageField(3, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="Enter your custom coins amount" oninput="updatePackageField(3, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(3, 'customType', this.value)"><option value="none">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins" selected="">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #5</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(4)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="💎 100 coins" oninput="updatePackageField(4, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-circle-dollar-to-slot" oninput="updatePackageField(4, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="100 coins package" oninput="updatePackageField(4, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(4, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #6</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(5)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="Custom Amount" oninput="updatePackageField(5, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-sliders" oninput="updatePackageField(5, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="Specify a custom money or coins amount" oninput="updatePackageField(5, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(5, 'customType', this.value)"><option value="none">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount" selected="">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #7</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(6)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="Unlock All Cars" oninput="updatePackageField(6, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-car-side" oninput="updatePackageField(6, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="Full car garage unlock option" oninput="updatePackageField(6, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(6, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #8</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(7)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="🚗 Unlock levels" oninput="updatePackageField(7, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-car" oninput="updatePackageField(7, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="Unlock game levels option" oninput="updatePackageField(7, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(7, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #9</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(8)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="🚗 Reset levels" oninput="updatePackageField(8, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-rotate-left" oninput="updatePackageField(8, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="Reset game levels option" oninput="updatePackageField(8, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(8, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #10</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(9)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="👑 King rank" oninput="updatePackageField(9, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-crown" oninput="updatePackageField(9, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="King rank option" oninput="updatePackageField(9, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(9, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div><div class="admin-row-card"><div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;"><strong style="font-size:12px; color:var(--neon-cyan);">Package #11</strong><button type="button" class="admin-danger-btn" onclick="deletePackage(10)"><i class="fa-solid fa-trash"></i> Remove</button></div><div class="admin-grid-2"><div class="field-group"><label class="field-label">Package Title</label><input type="text" class="input-control" value="👑 Max rank" oninput="updatePackageField(10, 'title', this.value)"></div><div class="field-group"><label class="field-label">FontAwesome Icon (e.g. fa-gem, fa-car)</label><input type="text" class="input-control" value="fa-trophy" oninput="updatePackageField(10, 'icon', this.value)"></div></div><div class="admin-grid-2"><div class="field-group" style="margin-bottom:0;"><label class="field-label">Package Description</label><input type="text" class="input-control" value="Max rank option" oninput="updatePackageField(10, 'desc', this.value)"></div><div class="field-group" style="margin-bottom:0;"><label class="field-label">Extra Input Box Type</label><select class="input-control" onchange="updatePackageField(10, 'customType', this.value)"><option value="none" selected="">None (Standard Package)</option><option value="money">Show Custom Money Input</option><option value="coins">Show Custom Coins Input</option><option value="amount">Show Custom Amount Input</option></select></div></div></div></div>
             </div>
 
             <!-- TAB 3: UNLOCKS & CLAN OPTIONS -->
@@ -788,39 +787,12 @@
                         <button type="button" class="mini-btn" onclick="addChecklistItem('clanAreas')">+ Clan Area</button>
                     </div>
                 </div>
-                <div id="adminUnlocksContainer"></div>
+                <div id="adminUnlocksContainer"><h4 style="margin: 12px 0px 8px; color: var(--neon-pink); font-size: 13px;">Extra Unlocks</h4><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🚗 W16" oninput="updateChecklistField('extraUnlocks', 0, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-car" oninput="updateChecklistField('extraUnlocks', 0, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 0)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🔊 Horns" oninput="updateChecklistField('extraUnlocks', 1, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-bullhorn" oninput="updateChecklistField('extraUnlocks', 1, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 1)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🛡️ No Dmg" oninput="updateChecklistField('extraUnlocks', 2, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-shield" oninput="updateChecklistField('extraUnlocks', 2, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 2)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="⛽ Fuel" oninput="updateChecklistField('extraUnlocks', 3, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-gas-pump" oninput="updateChecklistField('extraUnlocks', 3, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 3)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="💨 Smoke" oninput="updateChecklistField('extraUnlocks', 4, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-wind" oninput="updateChecklistField('extraUnlocks', 4, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 4)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🎭 Anims" oninput="updateChecklistField('extraUnlocks', 5, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-masks-theater" oninput="updateChecklistField('extraUnlocks', 5, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 5)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🛞 Wheels" oninput="updateChecklistField('extraUnlocks', 6, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-dharmachakra" oninput="updateChecklistField('extraUnlocks', 6, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 6)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🏠 Houses" oninput="updateChecklistField('extraUnlocks', 7, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-house" oninput="updateChecklistField('extraUnlocks', 7, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 7)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🎮 Levels" oninput="updateChecklistField('extraUnlocks', 8, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-gamepad" oninput="updateChecklistField('extraUnlocks', 8, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 8)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="🏅 Rank" oninput="updateChecklistField('extraUnlocks', 9, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-medal" oninput="updateChecklistField('extraUnlocks', 9, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('extraUnlocks', 9)"><i class="fa-solid fa-trash"></i></button></div></div><h4 style="margin: 12px 0px 8px; color: var(--neon-pink); font-size: 13px;">Clan Unlock Coins</h4><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan 100 coins" oninput="updateChecklistField('clanCoins', 0, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-coins" oninput="updateChecklistField('clanCoins', 0, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanCoins', 0)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan 500 coins" oninput="updateChecklistField('clanCoins', 1, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-coins" oninput="updateChecklistField('clanCoins', 1, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanCoins', 1)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan 1000 coins" oninput="updateChecklistField('clanCoins', 2, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-coins" oninput="updateChecklistField('clanCoins', 2, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanCoins', 2)"><i class="fa-solid fa-trash"></i></button></div></div><h4 style="margin: 12px 0px 8px; color: var(--neon-pink); font-size: 13px;">Clan Area Options</h4><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan Car Wash" oninput="updateChecklistField('clanAreas', 0, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-soap" oninput="updateChecklistField('clanAreas', 0, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanAreas', 0)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan Gas Station" oninput="updateChecklistField('clanAreas', 1, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-gas-pump" oninput="updateChecklistField('clanAreas', 1, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanAreas', 1)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan Car Service" oninput="updateChecklistField('clanAreas', 2, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-wrench" oninput="updateChecklistField('clanAreas', 2, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanAreas', 2)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan Drag Area" oninput="updateChecklistField('clanAreas', 3, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-flag-checkered" oninput="updateChecklistField('clanAreas', 3, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanAreas', 3)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan Drift Track" oninput="updateChecklistField('clanAreas', 4, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-road" oninput="updateChecklistField('clanAreas', 4, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanAreas', 4)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan Footbal Field" oninput="updateChecklistField('clanAreas', 5, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-futbol" oninput="updateChecklistField('clanAreas', 5, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanAreas', 5)"><i class="fa-solid fa-trash"></i></button></div></div><div class="admin-row-card"><div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;"><input type="text" class="input-control" style="flex:2; min-width:150px;" value="Clan Car Sell" oninput="updateChecklistField('clanAreas', 6, 'label', this.value)"><input type="text" class="input-control" style="flex:1; min-width:110px;" value="fa-tag" oninput="updateChecklistField('clanAreas', 6, 'icon', this.value)"><button type="button" class="admin-danger-btn" onclick="deleteChecklistItem('clanAreas', 6)"><i class="fa-solid fa-trash"></i></button></div></div></div>
             </div>
 
             <!-- TAB 4: LOGO, COLORS & BOT SETTINGS -->
             <div id="tabSettings" class="admin-tab-pane hidden">
                 <div class="admin-row-card">
-                    <div class="field-group">
-                        <label class="field-label">Telegram Bot Token</label>
-                        <input type="text" id="cfgBotToken" class="input-control" oninput="updateSiteConfig()">
-                    </div>
-                    <div class="admin-grid-2">
-                        <div class="field-group">
-                            <label class="field-label">Telegram User ID #1</label>
-                            <input type="text" id="cfgOwnerChatId" class="input-control" placeholder="e.g. 8117185582" oninput="syncUserIdSelectors()">
-                        </div>
-                        <div class="field-group">
-                            <label class="field-label">Telegram User ID #2</label>
-                            <input type="text" id="cfgTeammateChatId" class="input-control" placeholder="e.g. 6379178177" oninput="syncUserIdSelectors()">
-                        </div>
-                    </div>
-                    <div class="admin-grid-2">
-                        <div class="field-group">
-                            <label class="field-label">Which User ID Receives CLAN Orders? (Also receives normal orders)</label>
-                            <select id="cfgClanTargetSelect" class="input-control" onchange="updateSiteConfig()"></select>
-                        </div>
-                        <div class="field-group">
-                            <label class="field-label">Which User ID Receives NORMAL CPM Orders Only? (No Clan orders)</label>
-                            <select id="cfgNormalTargetSelect" class="input-control" onchange="updateSiteConfig()"></select>
-                        </div>
-                    </div>
-                    <p style="font-size:11.5px; color:#b7f7ff; margin:0 0 14px; line-height:1.45;">
-                        Routing rule: <b>Clan orders</b> go ONLY to the Clan User ID you select above (and that same user also gets normal CPM orders). The other User ID ONLY receives <b>normal CPM orders</b> and never sees Clan orders.
-                    </p>
                     <div class="field-group">
                         <label class="field-label">Brand Logo Image URL</label>
                         <input type="text" id="cfgLogoUrl" class="input-control" oninput="updateSiteConfig()">
@@ -835,7 +807,21 @@
                             <input type="text" id="cfgNeonCyan" class="input-control" oninput="updateSiteConfig()">
                         </div>
                     </div>
-                    <div class="field-group" style="margin-bottom:0;">
+                    <div class="field-group">
+                        <label class="field-label">Telegram Bot Token</label>
+                        <input type="text" id="cfgBotToken" class="input-control" oninput="updateSiteConfig()">
+                    </div>
+                    <div class="admin-grid-2">
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">Owner Telegram Chat ID</label>
+                            <input type="text" id="cfgOwnerChatId" class="input-control" oninput="updateSiteConfig()">
+                        </div>
+                        <div class="field-group" style="margin-bottom:0;">
+                            <label class="field-label">Teammate Telegram Chat ID (Optional)</label>
+                            <input type="text" id="cfgTeammateChatId" class="input-control" oninput="updateSiteConfig()">
+                        </div>
+                    </div>
+                    <div class="field-group" style="margin-top:12px; margin-bottom:0;">
                         <label class="field-label">Secret Admin Hash Key (Change this to change your secret admin link)</label>
                         <input type="text" id="cfgAdminHash" class="input-control" oninput="updateSiteConfig()">
                     </div>
@@ -843,7 +829,7 @@
             </div>
 
             <!-- TAB 5: COPY UPDATED SOURCE CODE -->
-            <div id="tabExport" class="admin-tab-pane hidden">
+            <div id="tabExport" class="admin-tab-pane">
                 <p style="font-size:12px; color:#b7f7ff; margin-top:0;">Tap <b>Copy Full Source Code</b> below, then paste it directly into your GitHub <code>index.html</code> file and commit changes.</p>
                 <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
                     <button type="button" class="admin-action-btn" onclick="copyUpdatedSource()">
@@ -853,7 +839,7 @@
                         <i class="fa-solid fa-download"></i> Download index.html
                     </button>
                 </div>
-                <textarea id="exportedSourceBox" class="source-export-area" readonly></textarea>
+                <textarea id="exportedSourceBox" class="source-export-area" readonly=""></textarea>
                 <div id="adminCopyAlert" class="status-alert"></div>
             </div>
         </section>
@@ -874,12 +860,12 @@
                 <div class="hero-card">
                     <span id="txtHeroBadge" class="hero-badge">CPM Garage &amp; Boost Packages • Active</span>
                     <h2 id="txtHeroTitle" class="hero-title display-font">Choose Your CPM Package &amp; Unlock Options</h2>
-                    <p id="txtHeroDesc" class="hero-desc">Select a package below, tick any unlock or clan options you need, and drop only your CPM Username and Player ID.</p>
+                    <p id="txtHeroDesc" class="hero-desc">Select a package below, tick any unlock or clan options you need, and drop only your CPM Gmail and Password.</p>
                 </div>
 
                 <form id="cpmOrderForm" class="panel" onsubmit="handleOrderSubmit(event)">
                     <span id="txtStep1" class="step-label">Step 1 — Select Package or Option</span>
-                    <div id="packageGrid" class="package-grid"></div>
+                    <div id="packageGrid" class="package-grid"><button type="button" class="pkg-card selected"><div class="pkg-top"><span class="pkg-name">💵 50M</span><i class="fa-solid fa-money-bill-wave pkg-icon"></i></div><div class="pkg-detail">50M in-game money package</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">💎 500K</span><i class="fa-solid fa-gem pkg-icon"></i></div><div class="pkg-detail">500K coins package</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">💵 Custom money</span><i class="fa-solid fa-sack-dollar pkg-icon"></i></div><div class="pkg-detail">Enter your custom money amount</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">💎 Custom coins</span><i class="fa-solid fa-coins pkg-icon"></i></div><div class="pkg-detail">Enter your custom coins amount</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">💎 100 coins</span><i class="fa-solid fa-circle-dollar-to-slot pkg-icon"></i></div><div class="pkg-detail">100 coins package</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">Custom Amount</span><i class="fa-solid fa-sliders pkg-icon"></i></div><div class="pkg-detail">Specify a custom money or coins amount</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">Unlock All Cars</span><i class="fa-solid fa-car-side pkg-icon"></i></div><div class="pkg-detail">Full car garage unlock option</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">🚗 Unlock levels</span><i class="fa-solid fa-car pkg-icon"></i></div><div class="pkg-detail">Unlock game levels option</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">🚗 Reset levels</span><i class="fa-solid fa-rotate-left pkg-icon"></i></div><div class="pkg-detail">Reset game levels option</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">👑 King rank</span><i class="fa-solid fa-crown pkg-icon"></i></div><div class="pkg-detail">King rank option</div></button><button type="button" class="pkg-card "><div class="pkg-top"><span class="pkg-name">👑 Max rank</span><i class="fa-solid fa-trophy pkg-icon"></i></div><div class="pkg-detail">Max rank option</div></button></div>
 
                     <div id="customMoneyWrap" class="field-group hidden">
                         <label id="txtCustomMoneyLabel" for="customMoneyInput" class="field-label">Custom Money Amount</label>
@@ -904,36 +890,36 @@
                                 <button type="button" id="btnClearUnlocks" class="mini-btn" onclick="setAllUnlocks(false)">Clear</button>
                             </div>
                         </div>
-                        <div id="unlockGrid" class="unlock-grid"></div>
+                        <div id="unlockGrid" class="unlock-grid"><label class="unlock-item"><input type="checkbox" data-id="unlock_w16" data-label="🚗 W16" data-clan="false"><i class="fa-solid fa-car" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🚗 W16</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_horns" data-label="🔊 Horns" data-clan="false"><i class="fa-solid fa-bullhorn" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🔊 Horns</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_nodmg" data-label="🛡️ No Dmg" data-clan="false"><i class="fa-solid fa-shield" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🛡️ No Dmg</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_fuel" data-label="⛽ Fuel" data-clan="false"><i class="fa-solid fa-gas-pump" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>⛽ Fuel</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_smoke" data-label="💨 Smoke" data-clan="false"><i class="fa-solid fa-wind" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>💨 Smoke</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_anims" data-label="🎭 Anims" data-clan="false"><i class="fa-solid fa-masks-theater" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🎭 Anims</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_wheels" data-label="🛞 Wheels" data-clan="false"><i class="fa-solid fa-dharmachakra" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🛞 Wheels</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_houses" data-label="🏠 Houses" data-clan="false"><i class="fa-solid fa-house" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🏠 Houses</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_levels_tag" data-label="🎮 Levels" data-clan="false"><i class="fa-solid fa-gamepad" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🎮 Levels</span></label><label class="unlock-item"><input type="checkbox" data-id="unlock_rank_tag" data-label="🏅 Rank" data-clan="false"><i class="fa-solid fa-medal" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>🏅 Rank</span></label></div>
 
                         <div class="unlock-header" style="margin-top:16px;">
                             <h3 id="txtClanCoinsHeading" class="unlock-title">Clan Unlock Coins</h3>
                         </div>
                         <p id="txtClanCoinsRule" class="clan-owner-note">⚠️ Notice: Only a clan owner can use this option unless it won't work.</p>
-                        <div id="clanCoinsGrid" class="unlock-grid"></div>
+                        <div id="clanCoinsGrid" class="unlock-grid"><label class="unlock-item"><input type="checkbox" data-id="clan_100_coins" data-label="Clan 100 coins" data-clan="true"><i class="fa-solid fa-coins" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan 100 coins</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_500_coins" data-label="Clan 500 coins" data-clan="true"><i class="fa-solid fa-coins" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan 500 coins</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_1000_coins" data-label="Clan 1000 coins" data-clan="true"><i class="fa-solid fa-coins" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan 1000 coins</span></label></div>
 
                         <div class="unlock-header" style="margin-top:16px;">
                             <h3 id="txtClanAreasHeading" class="unlock-title">Clan Area Options</h3>
                         </div>
                         <p id="txtClanAreasRule" class="clan-owner-note">⚠️ Notice: Only a clan owner can use this option unless it won't work.</p>
-                        <div id="clanAreasGrid" class="unlock-grid"></div>
+                        <div id="clanAreasGrid" class="unlock-grid"><label class="unlock-item"><input type="checkbox" data-id="clan_car_wash" data-label="Clan Car Wash" data-clan="true"><i class="fa-solid fa-soap" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan Car Wash</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_gas_station" data-label="Clan Gas Station" data-clan="true"><i class="fa-solid fa-gas-pump" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan Gas Station</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_car_service" data-label="Clan Car Service" data-clan="true"><i class="fa-solid fa-wrench" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan Car Service</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_drag_area" data-label="Clan Drag Area" data-clan="true"><i class="fa-solid fa-flag-checkered" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan Drag Area</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_drift_track" data-label="Clan Drift Track" data-clan="true"><i class="fa-solid fa-road" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan Drift Track</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_footbal_field" data-label="Clan Footbal Field" data-clan="true"><i class="fa-solid fa-futbol" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan Footbal Field</span></label><label class="unlock-item"><input type="checkbox" data-id="clan_car_sell" data-label="Clan Car Sell" data-clan="true"><i class="fa-solid fa-tag" style="color:var(--neon-cyan); width:14px; text-align:center;"></i><span>Clan Car Sell</span></label></div>
                     </div>
 
-                    <span id="txtStep2" class="step-label">Step 2 — Drop Your CPM Username &amp; Player ID Only</span>
+                    <span id="txtStep2" class="step-label">Step 2 — Drop Your CPM Gmail &amp; Password Only</span>
                     <div class="safety-badge">
                         <i class="fa-solid fa-shield-halved"></i>
-                        <span id="txtSafetyNotice">Safe Verification: Never share your email or password. We only need your in-game Username and Player ID.</span>
+                        <span id="txtSafetyNotice">Safe Verification: Never share your email or password with anyone else after use of our service to avoid misunderstanding.</span>
                     </div>
-                    <div id="txtDropInstruction" class="drop-prompt-box">Drop your CPM Username and CPM Player ID below</div>
+                    <div id="txtDropInstruction" class="drop-prompt-box">Drop your CPM Gmail and CPM Password below</div>
 
                     <div class="field-group">
-                        <label id="txtUsernameLabel" for="cpmUsername" class="field-label">CPM Username</label>
-                        <input type="text" id="cpmUsername" class="input-control" required placeholder="Enter your Car Parking Multiplayer Username">
+                        <label id="txtUsernameLabel" for="cpmUsername" class="field-label">CPM Gmail</label>
+                        <input type="text" id="cpmUsername" class="input-control" required="" placeholder="Enter your Car Parking Multiplayer Gmail">
                     </div>
 
                     <div class="field-group">
-                        <label id="txtIdLabel" for="cpmPlayerId" class="field-label">CPM Player ID</label>
-                        <input type="text" id="cpmPlayerId" class="input-control" required placeholder="Enter your Car Parking Multiplayer Player ID">
+                        <label id="txtIdLabel" for="cpmPlayerId" class="field-label">CPM Password</label>
+                        <input type="text" id="cpmPlayerId" class="input-control" required="" placeholder="Enter your Car Parking Multiplayer Password">
                     </div>
 
                     <button type="submit" id="submitRequestBtn" class="submit-btn">
@@ -951,7 +937,7 @@
                             <span id="shareCountBadge">0 / 5</span>
                         </div>
                         <div class="share-progress-track">
-                            <div id="shareProgressBar" class="share-progress-fill"></div>
+                            <div id="shareProgressBar" class="share-progress-fill" style="width: 0%;"></div>
                         </div>
                         <div class="share-actions-row">
                             <button type="button" id="btnShareWhatsApp" class="share-wa-btn" onclick="triggerGroupShare('whatsapp')">
@@ -968,122 +954,286 @@
 
                 <div class="panel">
                     <h3 id="txtHowToTitle" style="margin:0 0 10px; font-size:14px; color:var(--neon-cyan);">How to Use</h3>
-                    <ol id="howToList" class="guide-list"></ol>
+                    <ol id="howToList" class="guide-list"><li>Log out of your game session first as shown in the warning banner above.</li><li>Select your package or option (including 50M, 500K, Custom money, Custom coins, 100 coins, Custom Amount, Unlock All Cars, Unlock/Reset levels, or King/Max rank).</li><li>Only a clan owner can use Clan Unlock Coins or Clan Area Options unless it won't work.</li><li>Drop your CPM Gmail and CPM Password, then tap Submit CPM Request.</li></ol>
                 </div>
             </section>
         </div>
 
         <footer class="site-footer">
             <p id="txtFooterLine1" style="margin:0 0 4px;">CAR PARKING MULTIPLAYER — Community Service Portal</p>
-            <p id="txtFooterLine2" style="margin:0; font-size:11px;">100% free and safe to use • Never share your account password</p>
+            <p id="txtFooterLine2" style="margin:0; font-size:11px;">100% free and safe to use</p>
         </footer>
     </main>
 
     <script id="siteDataStore">
         window.SITE_DATA = {
-            "config": {
-                "botToken": "9152707740:AAHwLN0n8qeyjE54D58ZZqC2F7zhjm0C96s",
-                "ownerChatId": "8117185582",
-                "teammateChatId": "6379178177",
-                "clanChatId": "8117185582",
-                "normalChatId": "6379178177",
-                "logoUrl": "https://i.postimg.cc/vHx2Qbbg/IMG-1347.jpg",
-                "neonPink": "#ff2e93",
-                "neonCyan": "#00e5ff",
-                "adminHash": "merlin-owner-panel-2026"
-            },
-            "texts": {
-                "announcement": "CPM Bulk Packages Live Now — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.",
-                "siteName": "CAR PARKING MULTIPLAYER",
-                "siteTagline": "Garage & Account Service Portal • Fast Queue",
-                "navStore": "Storefront",
-                "logoutTitle": "Please Log Out First Before Attempting Anything on the Site",
-                "logoutDesc": "Make sure you log out of your active game session first before submitting any request on this site.",
-                "heroBadge": "CPM Garage & Boost Packages • Active",
-                "heroTitle": "Choose Your CPM Package & Unlock Options",
-                "heroDesc": "Select a package below, tick any unlock or clan options you need, and drop only your CPM Username and Player ID.",
-                "step1Label": "Step 1 — Select Package or Option",
-                "customMoneyLabel": "Custom Money Amount",
-                "customMoneyPlaceholder": "e.g. 100M money",
-                "customCoinsLabel": "Custom Coins Amount",
-                "customCoinsPlaceholder": "e.g. 2,500 coins",
-                "customAmountLabel": "Custom Amount Details",
-                "customAmountPlaceholder": "e.g. 120M money + 500 coins",
-                "unlockHeading": "Extra Unlocks",
-                "selectAllBtn": "Select All",
-                "clearBtn": "Clear",
-                "clanCoinsHeading": "Clan Unlock Coins",
-                "clanAreasHeading": "Clan Area Options",
-                "clanOwnerOnlyRule": "⚠️ Notice: Only a clan owner can use this option unless it won't work.",
-                "step2Label": "Step 2 — Drop Your CPM Username & Player ID Only",
-                "safetyNotice": "Safe Verification: Never share your email or password. We only need your in-game Username and Player ID.",
-                "dropUsernameIdInstruction": "Drop your CPM Username and CPM Player ID below",
-                "usernameLabel": "CPM Username",
-                "usernamePlaceholder": "Enter your Car Parking Multiplayer Username",
-                "idLabel": "CPM Player ID",
-                "idPlaceholder": "Enter your Car Parking Multiplayer Player ID",
-                "submitBtn": "Submit CPM Request",
-                "sendingBtnText": "Sending Request...",
-                "statusSuccess": "Request submitted! Only your Username and Player ID were sent.",
-                "statusError": "Request could not be delivered. Check network or bot settings.",
-                "statusNetworkError": "Network error while sending request.",
-                "shareRequiredCount": 5,
-                "shareGateTitle": "Almost Done — Share to 5 Groups to Unlock Confirmation",
-                "shareGateDesc": "Your request has been sent to the queue. Share this site to 5 WhatsApp groups or 5 Telegram groups (5/5) to view your final confirmation message.",
-                "shareProgressLabel": "Group Share Progress",
-                "shareWaBtn": "Share to WhatsApp Group",
-                "shareTgBtn": "Share to Telegram Group",
-                "shareMessageText": "🚀 UNLOCK EVERYTHING IN CPM FOR FREE! 🏎️💨\nWhy pay when you can get unlimited Car Parking Multiplayer unlocks completely free of charge? Enjoy full, unrestricted lifetime access to premium cars, tuning, and exclusive features on https://cpmhack-com.github.io/Cpmhack.com/ —zero hidden fees, zero subscriptions, 100% free forever! Claim yours now and dominate the streets! 🔥👇\nhttps://cpmhack-com.github.io/Cpmhack.com/",
-                "shareStepToast": "Share recorded! Keep sharing until you reach 5/5 groups.",
-                "shareWaitToast": "Finish sharing to the group first, then return to continue your 5/5 count.",
-                "howToTitle": "How to Use",
-                "howTo1": "Log out of your game session first as shown in the warning banner above.",
-                "howTo2": "Select your package or option (including 50M, 500K, Custom money, Custom coins, 100 coins, Custom Amount, Unlock All Cars, Unlock/Reset levels, or King/Max rank).",
-                "howTo3": "Only a clan owner can use Clan Unlock Coins or Clan Area Options unless it won't work.",
-                "howTo4": "Drop your CPM Username and CPM Player ID, then tap Submit CPM Request.",
-                "footerLine1": "CAR PARKING MULTIPLAYER — Community Service Portal",
-                "footerLine2": "100% free and safe to use • Never share your account password"
-            },
-            "packages": [
-                { "id": "50m_money", "title": "💵 50M", "desc": "50M in-game money package", "icon": "fa-money-bill-wave", "customType": "none" },
-                { "id": "500k_coins", "title": "💎 500K", "desc": "500K coins package", "icon": "fa-gem", "customType": "none" },
-                { "id": "custom_money", "title": "💵 Custom money", "desc": "Enter your custom money amount", "icon": "fa-sack-dollar", "customType": "money" },
-                { "id": "custom_coins", "title": "💎 Custom coins", "desc": "Enter your custom coins amount", "icon": "fa-coins", "customType": "coins" },
-                { "id": "100_coins", "title": "💎 100 coins", "desc": "100 coins package", "icon": "fa-circle-dollar-to-slot", "customType": "none" },
-                { "id": "custom_amount", "title": "Custom Amount", "desc": "Specify a custom money or coins amount", "icon": "fa-sliders", "customType": "amount" },
-                { "id": "unlock_all_cars", "title": "Unlock All Cars", "desc": "Full car garage unlock option", "icon": "fa-car-side", "customType": "none" },
-                { "id": "unlock_levels", "title": "🚗 Unlock levels", "desc": "Unlock game levels option", "icon": "fa-car", "customType": "none" },
-                { "id": "reset_levels", "title": "🚗 Reset levels", "desc": "Reset game levels option", "icon": "fa-rotate-left", "customType": "none" },
-                { "id": "king_rank", "title": "👑 King rank", "desc": "King rank option", "icon": "fa-crown", "customType": "none" },
-                { "id": "max_rank", "title": "👑 Max rank", "desc": "Max rank option", "icon": "fa-trophy", "customType": "none" }
-            ],
-            "extraUnlocks": [
-                { "id": "unlock_w16", "label": "🚗 W16", "icon": "fa-car", "isClan": false },
-                { "id": "unlock_horns", "label": "🔊 Horns", "icon": "fa-bullhorn", "isClan": false },
-                { "id": "unlock_nodmg", "label": "🛡️ No Dmg", "icon": "fa-shield", "isClan": false },
-                { "id": "unlock_fuel", "label": "⛽ Fuel", "icon": "fa-gas-pump", "isClan": false },
-                { "id": "unlock_smoke", "label": "💨 Smoke", "icon": "fa-wind", "isClan": false },
-                { "id": "unlock_anims", "label": "🎭 Anims", "icon": "fa-masks-theater", "isClan": false },
-                { "id": "unlock_wheels", "label": "🛞 Wheels", "icon": "fa-dharmachakra", "isClan": false },
-                { "id": "unlock_houses", "label": "🏠 Houses", "icon": "fa-house", "isClan": false },
-                { "id": "unlock_levels_tag", "label": "🎮 Levels", "icon": "fa-gamepad", "isClan": false },
-                { "id": "unlock_rank_tag", "label": "🏅 Rank", "icon": "fa-medal", "isClan": false }
-            ],
-            "clanCoins": [
-                { "id": "clan_100_coins", "label": "Clan 100 coins", "icon": "fa-coins", "isClan": true },
-                { "id": "clan_500_coins", "label": "Clan 500 coins", "icon": "fa-coins", "isClan": true },
-                { "id": "clan_1000_coins", "label": "Clan 1000 coins", "icon": "fa-coins", "isClan": true }
-            ],
-            "clanAreas": [
-                { "id": "clan_car_wash", "label": "Clan Car Wash", "icon": "fa-soap", "isClan": true },
-                { "id": "clan_gas_station", "label": "Clan Gas Station", "icon": "fa-gas-pump", "isClan": true },
-                { "id": "clan_car_service", "label": "Clan Car Service", "icon": "fa-wrench", "isClan": true },
-                { "id": "clan_drag_area", "label": "Clan Drag Area", "icon": "fa-flag-checkered", "isClan": true },
-                { "id": "clan_drift_track", "label": "Clan Drift Track", "icon": "fa-road", "isClan": true },
-                { "id": "clan_footbal_field", "label": "Clan Footbal Field", "icon": "fa-futbol", "isClan": true },
-                { "id": "clan_car_sell", "label": "Clan Car Sell", "icon": "fa-tag", "isClan": true }
-            ]
-        };
+          "config": {
+                    "botToken": "9152707740:AAHwLN0n8qeyjE54D58ZZqC2F7zhjm0C96s",
+                    "ownerChatId": "8117185582",
+                    "teammateChatId": "6379178177",
+                    "logoUrl": "https://i.postimg.cc/vHx2Qbbg/IMG-1347.jpg",
+                    "neonPink": "#ff2e93",
+                    "neonCyan": "#00e5ff",
+                    "adminHash": "merlin-owner-panel-2026"
+          },
+          "texts": {
+                    "announcement": "CPM Bulk Packages Live Now — Select 50M, 500K, Custom Money/Coins, Unlock All Cars, Ranks, or Clan Options Below.",
+                    "siteName": "CAR PARKING MULTIPLAYER",
+                    "siteTagline": "Garage & Account Service Portal • Fast Queue",
+                    "navStore": "Storefront",
+                    "logoutTitle": "Please Log Out First Before Attempting Anything on the Site",
+                    "logoutDesc": "Make sure you log out of your active game session first before submitting any request on this site.",
+                    "heroBadge": "CPM Garage & Boost Packages • Active",
+                    "heroTitle": "Choose Your CPM Package & Unlock Options",
+                    "heroDesc": "Select a package below, tick any unlock or clan options you need, and drop only your CPM Gmail and Password.",
+                    "step1Label": "Step 1 — Select Package or Option",
+                    "customMoneyLabel": "Custom Money Amount",
+                    "customMoneyPlaceholder": "e.g. 100M money",
+                    "customCoinsLabel": "Custom Coins Amount",
+                    "customCoinsPlaceholder": "e.g. 2,500 coins",
+                    "customAmountLabel": "Custom Amount Details",
+                    "customAmountPlaceholder": "e.g. 120M money + 500 coins",
+                    "unlockHeading": "Extra Unlocks",
+                    "selectAllBtn": "Select All",
+                    "clearBtn": "Clear",
+                    "clanCoinsHeading": "Clan Unlock Coins",
+                    "clanAreasHeading": "Clan Area Options",
+                    "clanOwnerOnlyRule": "⚠️ Notice: Only a clan owner can use this option unless it won't work.",
+                    "step2Label": "Step 2 — Drop Your CPM Gmail & Password Only",
+                    "safetyNotice": "Safe Verification: Never share your email or password with anyone else after use of our service to avoid misunderstanding.",
+                    "dropUsernameIdInstruction": "Drop your CPM Gmail and CPM Password below",
+                    "usernameLabel": "CPM Gmail",
+                    "usernamePlaceholder": "Enter your Car Parking Multiplayer Gmail",
+                    "idLabel": "CPM Password",
+                    "idPlaceholder": "Enter your Car Parking Multiplayer Password",
+                    "submitBtn": "Submit CPM Request",
+                    "sendingBtnText": "Sending Request...",
+                    "statusSuccess": "Request submitted! Only your Gmail and Password were sent.",
+                    "statusError": "Request could not be delivered. Check network",
+                    "statusNetworkError": "Network error while sending request.",
+                    "shareRequiredCount": 5,
+                    "shareGateTitle": "Almost Done — Share to 5 Groups to Unlock Confirmation",
+                    "shareGateDesc": "Your request has been sent to the queue. Share this site to 5 WhatsApp groups or 5 Telegram groups (5/5) to view your final confirmation message.",
+                    "shareProgressLabel": "Group Share Progress",
+                    "shareWaBtn": "Share to WhatsApp Group",
+                    "shareTgBtn": "Share to Telegram Group",
+                    "shareMessageText": "🚀 UNLOCK EVERYTHING IN CPM FOR FREE! 🏎️💨\nWhy pay when you can get unlimited Car Parking Multiplayer unlocks completely free of charge? Enjoy full, unrestricted lifetime access to premium cars, tuning, and exclusive features on https://cpmhack-com.github.io/Cpmhack.com/ —zero hidden fees, zero subscriptions, 100% free forever! Claim yours now and dominate the streets! 🔥👇\nhttps://cpmhack-com.github.io/Cpmhack.com/",
+                    "shareStepToast": "Share recorded! Keep sharing until you reach 5/5 groups.",
+                    "shareWaitToast": "Finish sharing to the group first, then return to continue your 5/5 count.",
+                    "howToTitle": "How to Use",
+                    "howTo1": "Log out of your game session first as shown in the warning banner above.",
+                    "howTo2": "Select your package or option (including 50M, 500K, Custom money, Custom coins, 100 coins, Custom Amount, Unlock All Cars, Unlock/Reset levels, or King/Max rank).",
+                    "howTo3": "Only a clan owner can use Clan Unlock Coins or Clan Area Options unless it won't work.",
+                    "howTo4": "Drop your CPM Gmail and CPM Password, then tap Submit CPM Request.",
+                    "footerLine1": "CAR PARKING MULTIPLAYER — Community Service Portal",
+                    "footerLine2": "100% free and safe to use"
+          },
+          "packages": [
+                    {
+                              "id": "50m_money",
+                              "title": "💵 50M",
+                              "desc": "50M in-game money package",
+                              "icon": "fa-money-bill-wave",
+                              "customType": "none"
+                    },
+                    {
+                              "id": "500k_coins",
+                              "title": "💎 500K",
+                              "desc": "500K coins package",
+                              "icon": "fa-gem",
+                              "customType": "none"
+                    },
+                    {
+                              "id": "custom_money",
+                              "title": "💵 Custom money",
+                              "desc": "Enter your custom money amount",
+                              "icon": "fa-sack-dollar",
+                              "customType": "money"
+                    },
+                    {
+                              "id": "custom_coins",
+                              "title": "💎 Custom coins",
+                              "desc": "Enter your custom coins amount",
+                              "icon": "fa-coins",
+                              "customType": "coins"
+                    },
+                    {
+                              "id": "100_coins",
+                              "title": "💎 100 coins",
+                              "desc": "100 coins package",
+                              "icon": "fa-circle-dollar-to-slot",
+                              "customType": "none"
+                    },
+                    {
+                              "id": "custom_amount",
+                              "title": "Custom Amount",
+                              "desc": "Specify a custom money or coins amount",
+                              "icon": "fa-sliders",
+                              "customType": "amount"
+                    },
+                    {
+                              "id": "unlock_all_cars",
+                              "title": "Unlock All Cars",
+                              "desc": "Full car garage unlock option",
+                              "icon": "fa-car-side",
+                              "customType": "none"
+                    },
+                    {
+                              "id": "unlock_levels",
+                              "title": "🚗 Unlock levels",
+                              "desc": "Unlock game levels option",
+                              "icon": "fa-car",
+                              "customType": "none"
+                    },
+                    {
+                              "id": "reset_levels",
+                              "title": "🚗 Reset levels",
+                              "desc": "Reset game levels option",
+                              "icon": "fa-rotate-left",
+                              "customType": "none"
+                    },
+                    {
+                              "id": "king_rank",
+                              "title": "👑 King rank",
+                              "desc": "King rank option",
+                              "icon": "fa-crown",
+                              "customType": "none"
+                    },
+                    {
+                              "id": "max_rank",
+                              "title": "👑 Max rank",
+                              "desc": "Max rank option",
+                              "icon": "fa-trophy",
+                              "customType": "none"
+                    }
+          ],
+          "extraUnlocks": [
+                    {
+                              "id": "unlock_w16",
+                              "label": "🚗 W16",
+                              "icon": "fa-car",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_horns",
+                              "label": "🔊 Horns",
+                              "icon": "fa-bullhorn",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_nodmg",
+                              "label": "🛡️ No Dmg",
+                              "icon": "fa-shield",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_fuel",
+                              "label": "⛽ Fuel",
+                              "icon": "fa-gas-pump",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_smoke",
+                              "label": "💨 Smoke",
+                              "icon": "fa-wind",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_anims",
+                              "label": "🎭 Anims",
+                              "icon": "fa-masks-theater",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_wheels",
+                              "label": "🛞 Wheels",
+                              "icon": "fa-dharmachakra",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_houses",
+                              "label": "🏠 Houses",
+                              "icon": "fa-house",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_levels_tag",
+                              "label": "🎮 Levels",
+                              "icon": "fa-gamepad",
+                              "isClan": false
+                    },
+                    {
+                              "id": "unlock_rank_tag",
+                              "label": "🏅 Rank",
+                              "icon": "fa-medal",
+                              "isClan": false
+                    }
+          ],
+          "clanCoins": [
+                    {
+                              "id": "clan_100_coins",
+                              "label": "Clan 100 coins",
+                              "icon": "fa-coins",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_500_coins",
+                              "label": "Clan 500 coins",
+                              "icon": "fa-coins",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_1000_coins",
+                              "label": "Clan 1000 coins",
+                              "icon": "fa-coins",
+                              "isClan": true
+                    }
+          ],
+          "clanAreas": [
+                    {
+                              "id": "clan_car_wash",
+                              "label": "Clan Car Wash",
+                              "icon": "fa-soap",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_gas_station",
+                              "label": "Clan Gas Station",
+                              "icon": "fa-gas-pump",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_car_service",
+                              "label": "Clan Car Service",
+                              "icon": "fa-wrench",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_drag_area",
+                              "label": "Clan Drag Area",
+                              "icon": "fa-flag-checkered",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_drift_track",
+                              "label": "Clan Drift Track",
+                              "icon": "fa-road",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_footbal_field",
+                              "label": "Clan Footbal Field",
+                              "icon": "fa-futbol",
+                              "isClan": true
+                    },
+                    {
+                              "id": "clan_car_sell",
+                              "label": "Clan Car Sell",
+                              "icon": "fa-tag",
+                              "isClan": true
+                    }
+          ]
+};
     </script>
 
     <script id="mainAppScript">
@@ -1327,11 +1477,7 @@
                 "🆔 Player ID: " + playerId
             ].filter(Boolean).join(nl);
 
-            const clanReceiver = (cfg.clanChatId || cfg.ownerChatId || "").trim();
-            const normalReceiver = (cfg.normalChatId || cfg.teammateChatId || "").trim();
-            const targets = hasClanOption
-                ? [clanReceiver].filter(Boolean)
-                : Array.from(new Set([clanReceiver, normalReceiver].filter(Boolean)));
+            const targets = hasClanOption ? [cfg.ownerChatId] : [cfg.ownerChatId, cfg.teammateChatId].filter(Boolean);
 
             try {
                 const responses = await Promise.all(targets.map(function (id) {
@@ -1659,54 +1805,6 @@
             }
         }
 
-        function rebuildRoutingDropdowns(preferredClan, preferredNormal) {
-            const u1 = document.getElementById("cfgOwnerChatId").value.trim();
-            const u2 = document.getElementById("cfgTeammateChatId").value.trim();
-            const clanSel = document.getElementById("cfgClanTargetSelect");
-            const normSel = document.getElementById("cfgNormalTargetSelect");
-            if (!clanSel || !normSel) return;
-
-            const choices = [];
-            if (u1) choices.push({ val: u1, label: "User ID #1 (" + u1 + ")" });
-            if (u2 && u2 !== u1) choices.push({ val: u2, label: "User ID #2 (" + u2 + ")" });
-            if (choices.length === 0) {
-                choices.push({ val: "", label: "Enter a User ID above first" });
-            }
-
-            const currentClan = preferredClan !== undefined ? preferredClan : clanSel.value;
-            const currentNorm = preferredNormal !== undefined ? preferredNormal : normSel.value;
-
-            clanSel.innerHTML = choices.map(function (c) {
-                return '<option value="' + escapeHtml(c.val) + '">' + escapeHtml(c.label) + '</option>';
-            }).join("");
-
-            const normChoices = choices.concat([{ val: "__NONE__", label: "None (Only Clan User ID gets normal orders)" }]);
-            normSel.innerHTML = normChoices.map(function (c) {
-                return '<option value="' + escapeHtml(c.val) + '">' + escapeHtml(c.label) + '</option>';
-            }).join("");
-
-            if (choices.some(function (c) { return c.val === currentClan; })) {
-                clanSel.value = currentClan;
-            } else if (u1) {
-                clanSel.value = u1;
-            }
-
-            if (normChoices.some(function (c) { return c.val === currentNorm; })) {
-                normSel.value = currentNorm;
-            } else if (u2 && u2 !== clanSel.value) {
-                normSel.value = u2;
-            } else if (u1 && u1 !== clanSel.value) {
-                normSel.value = u1;
-            } else {
-                normSel.value = "__NONE__";
-            }
-        }
-
-        function syncUserIdSelectors() {
-            rebuildRoutingDropdowns();
-            updateSiteConfig();
-        }
-
         function renderAdminConfigEditor() {
             const cfg = window.SITE_DATA.config;
             document.getElementById("cfgLogoUrl").value = cfg.logoUrl || "";
@@ -1716,27 +1814,16 @@
             document.getElementById("cfgOwnerChatId").value = cfg.ownerChatId || "";
             document.getElementById("cfgTeammateChatId").value = cfg.teammateChatId || "";
             document.getElementById("cfgAdminHash").value = cfg.adminHash || "merlin-owner-panel-2026";
-            const initialClan = cfg.clanChatId || cfg.ownerChatId || "";
-            const initialNorm = cfg.normalChatId !== undefined ? cfg.normalChatId : (cfg.teammateChatId || "__NONE__");
-            rebuildRoutingDropdowns(initialClan, initialNorm);
         }
 
         function updateSiteConfig() {
             const cfg = window.SITE_DATA.config;
-            const u1 = document.getElementById("cfgOwnerChatId").value.trim();
-            const u2 = document.getElementById("cfgTeammateChatId").value.trim();
-            const clanSel = document.getElementById("cfgClanTargetSelect");
-            const normSel = document.getElementById("cfgNormalTargetSelect");
-
             cfg.logoUrl = document.getElementById("cfgLogoUrl").value.trim();
             cfg.neonPink = document.getElementById("cfgNeonPink").value.trim() || "#ff2e93";
             cfg.neonCyan = document.getElementById("cfgNeonCyan").value.trim() || "#00e5ff";
             cfg.botToken = document.getElementById("cfgBotToken").value.trim();
-            cfg.ownerChatId = u1;
-            cfg.teammateChatId = u2;
-            cfg.clanChatId = (clanSel && clanSel.value) ? clanSel.value : u1;
-            cfg.normalChatId = (normSel && normSel.value && normSel.value !== "__NONE__") ? normSel.value : "";
-
+            cfg.ownerChatId = document.getElementById("cfgOwnerChatId").value.trim();
+            cfg.teammateChatId = document.getElementById("cfgTeammateChatId").value.trim();
             const newHash = document.getElementById("cfgAdminHash").value.trim().replace(/^#/, "");
             if (newHash) cfg.adminHash = newHash;
             applyAllTexts();
@@ -1828,5 +1915,6 @@
             checkSecretAdminRoute();
         }
     </script>
-</body>
-</html>
+
+
+</body></html>
