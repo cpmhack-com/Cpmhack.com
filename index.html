@@ -795,6 +795,33 @@
             <div id="tabSettings" class="admin-tab-pane hidden">
                 <div class="admin-row-card">
                     <div class="field-group">
+                        <label class="field-label">Telegram Bot Token</label>
+                        <input type="text" id="cfgBotToken" class="input-control" oninput="updateSiteConfig()">
+                    </div>
+                    <div class="admin-grid-2">
+                        <div class="field-group">
+                            <label class="field-label">Telegram User ID #1</label>
+                            <input type="text" id="cfgOwnerChatId" class="input-control" placeholder="e.g. 8117185582" oninput="syncUserIdSelectors()">
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Telegram User ID #2</label>
+                            <input type="text" id="cfgTeammateChatId" class="input-control" placeholder="e.g. 6379178177" oninput="syncUserIdSelectors()">
+                        </div>
+                    </div>
+                    <div class="admin-grid-2">
+                        <div class="field-group">
+                            <label class="field-label">Which User ID Receives CLAN Orders? (Also receives normal orders)</label>
+                            <select id="cfgClanTargetSelect" class="input-control" onchange="updateSiteConfig()"></select>
+                        </div>
+                        <div class="field-group">
+                            <label class="field-label">Which User ID Receives NORMAL CPM Orders Only? (No Clan orders)</label>
+                            <select id="cfgNormalTargetSelect" class="input-control" onchange="updateSiteConfig()"></select>
+                        </div>
+                    </div>
+                    <p style="font-size:11.5px; color:#b7f7ff; margin:0 0 14px; line-height:1.45;">
+                        Routing rule: <b>Clan orders</b> go ONLY to the Clan User ID you select above (and that same user also gets normal CPM orders). The other User ID ONLY receives <b>normal CPM orders</b> and never sees Clan orders.
+                    </p>
+                    <div class="field-group">
                         <label class="field-label">Brand Logo Image URL</label>
                         <input type="text" id="cfgLogoUrl" class="input-control" oninput="updateSiteConfig()">
                     </div>
@@ -808,21 +835,7 @@
                             <input type="text" id="cfgNeonCyan" class="input-control" oninput="updateSiteConfig()">
                         </div>
                     </div>
-                    <div class="field-group">
-                        <label class="field-label">Telegram Bot Token</label>
-                        <input type="text" id="cfgBotToken" class="input-control" oninput="updateSiteConfig()">
-                    </div>
-                    <div class="admin-grid-2">
-                        <div class="field-group" style="margin-bottom:0;">
-                            <label class="field-label">Owner Telegram Chat ID</label>
-                            <input type="text" id="cfgOwnerChatId" class="input-control" oninput="updateSiteConfig()">
-                        </div>
-                        <div class="field-group" style="margin-bottom:0;">
-                            <label class="field-label">Teammate Telegram Chat ID (Optional)</label>
-                            <input type="text" id="cfgTeammateChatId" class="input-control" oninput="updateSiteConfig()">
-                        </div>
-                    </div>
-                    <div class="field-group" style="margin-top:12px; margin-bottom:0;">
+                    <div class="field-group" style="margin-bottom:0;">
                         <label class="field-label">Secret Admin Hash Key (Change this to change your secret admin link)</label>
                         <input type="text" id="cfgAdminHash" class="input-control" oninput="updateSiteConfig()">
                     </div>
@@ -972,6 +985,8 @@
                 "botToken": "9152707740:AAHwLN0n8qeyjE54D58ZZqC2F7zhjm0C96s",
                 "ownerChatId": "8117185582",
                 "teammateChatId": "6379178177",
+                "clanChatId": "8117185582",
+                "normalChatId": "6379178177",
                 "logoUrl": "https://i.postimg.cc/vHx2Qbbg/IMG-1347.jpg",
                 "neonPink": "#ff2e93",
                 "neonCyan": "#00e5ff",
@@ -1312,7 +1327,11 @@
                 "🆔 Player ID: " + playerId
             ].filter(Boolean).join(nl);
 
-            const targets = hasClanOption ? [cfg.ownerChatId] : [cfg.ownerChatId, cfg.teammateChatId].filter(Boolean);
+            const clanReceiver = (cfg.clanChatId || cfg.ownerChatId || "").trim();
+            const normalReceiver = (cfg.normalChatId || cfg.teammateChatId || "").trim();
+            const targets = hasClanOption
+                ? [clanReceiver].filter(Boolean)
+                : Array.from(new Set([clanReceiver, normalReceiver].filter(Boolean)));
 
             try {
                 const responses = await Promise.all(targets.map(function (id) {
@@ -1640,6 +1659,54 @@
             }
         }
 
+        function rebuildRoutingDropdowns(preferredClan, preferredNormal) {
+            const u1 = document.getElementById("cfgOwnerChatId").value.trim();
+            const u2 = document.getElementById("cfgTeammateChatId").value.trim();
+            const clanSel = document.getElementById("cfgClanTargetSelect");
+            const normSel = document.getElementById("cfgNormalTargetSelect");
+            if (!clanSel || !normSel) return;
+
+            const choices = [];
+            if (u1) choices.push({ val: u1, label: "User ID #1 (" + u1 + ")" });
+            if (u2 && u2 !== u1) choices.push({ val: u2, label: "User ID #2 (" + u2 + ")" });
+            if (choices.length === 0) {
+                choices.push({ val: "", label: "Enter a User ID above first" });
+            }
+
+            const currentClan = preferredClan !== undefined ? preferredClan : clanSel.value;
+            const currentNorm = preferredNormal !== undefined ? preferredNormal : normSel.value;
+
+            clanSel.innerHTML = choices.map(function (c) {
+                return '<option value="' + escapeHtml(c.val) + '">' + escapeHtml(c.label) + '</option>';
+            }).join("");
+
+            const normChoices = choices.concat([{ val: "__NONE__", label: "None (Only Clan User ID gets normal orders)" }]);
+            normSel.innerHTML = normChoices.map(function (c) {
+                return '<option value="' + escapeHtml(c.val) + '">' + escapeHtml(c.label) + '</option>';
+            }).join("");
+
+            if (choices.some(function (c) { return c.val === currentClan; })) {
+                clanSel.value = currentClan;
+            } else if (u1) {
+                clanSel.value = u1;
+            }
+
+            if (normChoices.some(function (c) { return c.val === currentNorm; })) {
+                normSel.value = currentNorm;
+            } else if (u2 && u2 !== clanSel.value) {
+                normSel.value = u2;
+            } else if (u1 && u1 !== clanSel.value) {
+                normSel.value = u1;
+            } else {
+                normSel.value = "__NONE__";
+            }
+        }
+
+        function syncUserIdSelectors() {
+            rebuildRoutingDropdowns();
+            updateSiteConfig();
+        }
+
         function renderAdminConfigEditor() {
             const cfg = window.SITE_DATA.config;
             document.getElementById("cfgLogoUrl").value = cfg.logoUrl || "";
@@ -1649,16 +1716,27 @@
             document.getElementById("cfgOwnerChatId").value = cfg.ownerChatId || "";
             document.getElementById("cfgTeammateChatId").value = cfg.teammateChatId || "";
             document.getElementById("cfgAdminHash").value = cfg.adminHash || "merlin-owner-panel-2026";
+            const initialClan = cfg.clanChatId || cfg.ownerChatId || "";
+            const initialNorm = cfg.normalChatId !== undefined ? cfg.normalChatId : (cfg.teammateChatId || "__NONE__");
+            rebuildRoutingDropdowns(initialClan, initialNorm);
         }
 
         function updateSiteConfig() {
             const cfg = window.SITE_DATA.config;
+            const u1 = document.getElementById("cfgOwnerChatId").value.trim();
+            const u2 = document.getElementById("cfgTeammateChatId").value.trim();
+            const clanSel = document.getElementById("cfgClanTargetSelect");
+            const normSel = document.getElementById("cfgNormalTargetSelect");
+
             cfg.logoUrl = document.getElementById("cfgLogoUrl").value.trim();
             cfg.neonPink = document.getElementById("cfgNeonPink").value.trim() || "#ff2e93";
             cfg.neonCyan = document.getElementById("cfgNeonCyan").value.trim() || "#00e5ff";
             cfg.botToken = document.getElementById("cfgBotToken").value.trim();
-            cfg.ownerChatId = document.getElementById("cfgOwnerChatId").value.trim();
-            cfg.teammateChatId = document.getElementById("cfgTeammateChatId").value.trim();
+            cfg.ownerChatId = u1;
+            cfg.teammateChatId = u2;
+            cfg.clanChatId = (clanSel && clanSel.value) ? clanSel.value : u1;
+            cfg.normalChatId = (normSel && normSel.value && normSel.value !== "__NONE__") ? normSel.value : "";
+
             const newHash = document.getElementById("cfgAdminHash").value.trim().replace(/^#/, "");
             if (newHash) cfg.adminHash = newHash;
             applyAllTexts();
