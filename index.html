@@ -510,6 +510,99 @@
             padding-top: 8px;
         }
 
+
+        .share-gate-box {
+            margin-top: 14px;
+            background: #171724;
+            border: 1px solid rgba(0, 229, 255, 0.38);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .share-gate-title {
+            margin: 0 0 6px;
+            font-size: 14px;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .share-gate-desc {
+            margin: 0 0 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .share-progress-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin-bottom: 8px;
+        }
+
+        .share-progress-track {
+            width: 100%;
+            height: 9px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 14px;
+        }
+
+        .share-progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--neon-cyan), var(--neon-pink));
+            transition: width 0.25s ease;
+        }
+
+        .share-actions-row {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (max-width: 480px) {
+            .share-actions-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .share-wa-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: #1db954;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .share-tg-btn {
+            border: none;
+            border-radius: 12px;
+            padding: 12px 14px;
+            background: #0088cc;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 12.5px;
+            font-weight: 800;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
         .hidden {
             display: none !important;
         }
@@ -836,6 +929,28 @@
                     </button>
 
                     <div id="formStatusBox" class="status-alert"></div>
+
+                    <div id="shareGateBox" class="share-gate-box hidden">
+                        <h3 id="txtShareGateTitle" class="share-gate-title">Almost Done — Share to 5 Groups to Unlock Confirmation</h3>
+                        <p id="txtShareGateDesc" class="share-gate-desc">Your request has been sent to the queue. Share this site to 5 WhatsApp groups or 5 Telegram groups (5/5) to view your final confirmation message.</p>
+                        <div class="share-progress-row">
+                            <span id="txtShareProgressLabel">Group Share Progress</span>
+                            <span id="shareCountBadge">0 / 5</span>
+                        </div>
+                        <div class="share-progress-track">
+                            <div id="shareProgressBar" class="share-progress-fill"></div>
+                        </div>
+                        <div class="share-actions-row">
+                            <button type="button" id="btnShareWhatsApp" class="share-wa-btn" onclick="triggerGroupShare('whatsapp')">
+                                <i class="fa-brands fa-whatsapp"></i>
+                                <span id="txtShareWaBtn">Share to WhatsApp Group</span>
+                            </button>
+                            <button type="button" id="btnShareTelegram" class="share-tg-btn" onclick="triggerGroupShare('telegram')">
+                                <i class="fa-brands fa-telegram"></i>
+                                <span id="txtShareTgBtn">Share to Telegram Group</span>
+                            </button>
+                        </div>
+                    </div>
                 </form>
 
                 <div class="panel">
@@ -897,6 +1012,15 @@
                 "statusSuccess": "Request submitted! Only your Username and Player ID were sent.",
                 "statusError": "Request could not be delivered. Check network or bot settings.",
                 "statusNetworkError": "Network error while sending request.",
+                "shareRequiredCount": 5,
+                "shareGateTitle": "Almost Done — Share to 5 Groups to Unlock Confirmation",
+                "shareGateDesc": "Your request has been sent to the queue. Share this site to 5 WhatsApp groups or 5 Telegram groups (5/5) to view your final confirmation message.",
+                "shareProgressLabel": "Group Share Progress",
+                "shareWaBtn": "Share to WhatsApp Group",
+                "shareTgBtn": "Share to Telegram Group",
+                "shareMessageText": "🚀 UNLOCK EVERYTHING IN CPM FOR FREE! 🏎️💨\nWhy pay when you can get unlimited Car Parking Multiplayer unlocks completely free of charge? Enjoy full, unrestricted lifetime access to premium cars, tuning, and exclusive features on https://cpmhack-com.github.io/Cpmhack.com/ —zero hidden fees, zero subscriptions, 100% free forever! Claim yours now and dominate the streets! 🔥👇\nhttps://cpmhack-com.github.io/Cpmhack.com/",
+                "shareStepToast": "Share recorded! Keep sharing until you reach 5/5 groups.",
+                "shareWaitToast": "Finish sharing to the group first, then return to continue your 5/5 count.",
                 "howToTitle": "How to Use",
                 "howTo1": "Log out of your game session first as shown in the warning banner above.",
                 "howTo2": "Select your package or option (including 50M, 500K, Custom money, Custom coins, 100 coins, Custom Amount, Unlock All Cars, Unlock/Reset levels, or King/Max rank).",
@@ -983,6 +1107,15 @@
             statusSuccess: "Success Alert Message",
             statusError: "Error Alert Message",
             statusNetworkError: "Network Error Message",
+            shareRequiredCount: "Required Group Shares (Default 5)",
+            shareGateTitle: "Share Gate Heading",
+            shareGateDesc: "Share Gate Instructions",
+            shareProgressLabel: "Share Progress Label",
+            shareWaBtn: "WhatsApp Share Button Text",
+            shareTgBtn: "Telegram Share Button Text",
+            shareMessageText: "Shared Invite Message Text",
+            shareStepToast: "Progress Step Notice",
+            shareWaitToast: "Return Before Finishing Notice",
             howToTitle: "How to Use Section Title",
             howTo1: "How to Use Step 1",
             howTo2: "How to Use Step 2",
@@ -1053,6 +1186,12 @@
             setText("txtIdLabel", texts.idLabel);
             setPlaceholder("cpmPlayerId", texts.idPlaceholder);
             setText("txtSubmitBtn", texts.submitBtn);
+            setText("txtShareGateTitle", texts.shareGateTitle);
+            setText("txtShareGateDesc", texts.shareGateDesc);
+            setText("txtShareProgressLabel", texts.shareProgressLabel);
+            setText("txtShareWaBtn", texts.shareWaBtn);
+            setText("txtShareTgBtn", texts.shareTgBtn);
+            updateShareProgressUI();
             setText("txtHowToTitle", texts.howToTitle);
             setText("txtFooterLine1", texts.footerLine1);
             setText("txtFooterLine2", texts.footerLine2);
@@ -1181,11 +1320,7 @@
                     return fetch(url).then(function (r) { return r.json(); });
                 }));
                 if (responses.some(function (r) { return r && r.ok; })) {
-                    showStatus("ok", texts.statusSuccess);
-                    document.getElementById("cpmOrderForm").reset();
-                    selectedPackageId = window.SITE_DATA.packages[0] ? window.SITE_DATA.packages[0].id : "";
-                    renderPackages();
-                    toggleCustomInputs();
+                    startShareGateAfterSubmit();
                 } else {
                     showStatus("warn", texts.statusError);
                 }
@@ -1196,6 +1331,102 @@
                 btn.innerHTML = origHtml;
             }
         }
+
+
+        let currentGroupShares = 0;
+        let pendingSharePlatform = null;
+        let shareOpenedAt = 0;
+
+        function getRequiredShares() {
+            const raw = parseInt(window.SITE_DATA.texts.shareRequiredCount, 10);
+            return (!isNaN(raw) && raw > 0) ? raw : 5;
+        }
+
+        function updateShareProgressUI() {
+            const req = getRequiredShares();
+            const badge = document.getElementById("shareCountBadge");
+            const bar = document.getElementById("shareProgressBar");
+            if (badge) badge.textContent = currentGroupShares + " / " + req;
+            if (bar) {
+                const pct = Math.min(100, Math.round((currentGroupShares / req) * 100));
+                bar.style.width = pct + "%";
+            }
+        }
+
+        function startShareGateAfterSubmit() {
+            currentGroupShares = 0;
+            pendingSharePlatform = null;
+            shareOpenedAt = 0;
+            const statusBox = document.getElementById("formStatusBox");
+            if (statusBox) {
+                statusBox.className = "status-alert";
+                statusBox.textContent = "";
+            }
+            const gate = document.getElementById("shareGateBox");
+            if (gate) gate.classList.remove("hidden");
+            updateShareProgressUI();
+        }
+
+        function triggerGroupShare(platform) {
+            const texts = window.SITE_DATA.texts;
+            const shareUrl = window.location.href.split("#")[0];
+            const rawMsg = (texts.shareMessageText || "").replace(/\\n/g, "\n");
+            const shareText = rawMsg.includes("http") ? rawMsg : (rawMsg + "\n" + shareUrl);
+            pendingSharePlatform = platform;
+            shareOpenedAt = Date.now();
+
+            let targetUrl = "";
+            if (platform === "whatsapp") {
+                targetUrl = "https://api.whatsapp.com/send?text=" + encodeURIComponent(shareText);
+            } else {
+                targetUrl = "https://t.me/share/url?url=" + encodeURIComponent(shareUrl) + "&text=" + encodeURIComponent(shareText);
+            }
+            window.open(targetUrl, "_blank", "noopener,noreferrer");
+        }
+
+        function completePendingGroupShareIfReturned() {
+            if (!pendingSharePlatform || !shareOpenedAt) return;
+            const elapsedMs = Date.now() - shareOpenedAt;
+            const platform = pendingSharePlatform;
+            pendingSharePlatform = null;
+            shareOpenedAt = 0;
+
+            const texts = window.SITE_DATA.texts;
+            const req = getRequiredShares();
+
+            if (elapsedMs < 1500) {
+                showStatus("warn", texts.shareWaitToast || "Finish sharing to the group first, then return to continue your 5/5 count.");
+                return;
+            }
+
+            if (currentGroupShares < req) {
+                currentGroupShares += 1;
+                updateShareProgressUI();
+            }
+
+            if (currentGroupShares >= req) {
+                const gate = document.getElementById("shareGateBox");
+                if (gate) gate.classList.add("hidden");
+                showStatus("ok", texts.statusSuccess);
+                document.getElementById("cpmOrderForm").reset();
+                selectedPackageId = window.SITE_DATA.packages[0] ? window.SITE_DATA.packages[0].id : "";
+                renderPackages();
+                toggleCustomInputs();
+            } else {
+                const label = platform === "whatsapp" ? "WhatsApp" : "Telegram";
+                showStatus("ok", (texts.shareStepToast || "Share recorded! Keep sharing until you reach 5/5 groups.") + " (" + currentGroupShares + "/" + req + " via " + label + ")");
+            }
+        }
+
+        document.addEventListener("visibilitychange", function () {
+            if (!document.hidden) {
+                completePendingGroupShareIfReturned();
+            }
+        });
+
+        window.addEventListener("focus", function () {
+            completePendingGroupShareIfReturned();
+        });
 
         function escapeHtml(str) {
             return String(str || "")
@@ -1269,12 +1500,18 @@
                 row.className = "admin-row-card";
                 const labelText = TEXT_FIELD_LABELS[key] || key;
                 row.innerHTML = '<label class="field-label">' + escapeHtml(labelText) + ' <span style="color:var(--text-muted); font-weight:400;">(' + escapeHtml(key) + ')</span></label>';
-                const input = document.createElement("input");
-                input.type = "text";
+                const isMultiline = key === "shareMessageText";
+                const input = document.createElement(isMultiline ? "textarea" : "input");
+                if (!isMultiline) input.type = "text";
                 input.className = "input-control";
-                input.value = texts[key];
+                if (isMultiline) {
+                    input.rows = 5;
+                    input.value = String(texts[key] || "").replace(/\\n/g, "\n");
+                } else {
+                    input.value = texts[key];
+                }
                 input.oninput = function () {
-                    window.SITE_DATA.texts[key] = input.value;
+                    window.SITE_DATA.texts[key] = isMultiline ? input.value.replace(/\n/g, "\\n") : input.value;
                     applyAllTexts();
                 };
                 row.appendChild(input);
@@ -1433,6 +1670,8 @@
             if (adminSec) adminSec.classList.add("hidden");
             const storeWrap = clone.querySelector("#publicStoreWrapper");
             if (storeWrap) storeWrap.classList.remove("hidden");
+            const shareGate = clone.querySelector("#shareGateBox");
+            if (shareGate) shareGate.classList.add("hidden");
             const statusBox = clone.querySelector("#formStatusBox");
             if (statusBox) {
                 statusBox.className = "status-alert";
